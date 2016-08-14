@@ -12,13 +12,17 @@ namespace InterviewConsole
         {
             IProblem[] problems =
             {
-                new FindDuplicate()
+                new FindDuplicate(),
+                new TwoSum()
             };
 
             foreach(var p in problems)
             {
+                Console.WriteLine("-- " + p.Name + " -- Start --");
                 p.Run();
+                Console.WriteLine("-- " + p.Name + " -- End --");
             }
+
             Console.ReadLine();
         }
     }
