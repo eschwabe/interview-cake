@@ -13,7 +13,8 @@ namespace InterviewConsole
             IProblem[] problems =
             {
                 new FindDuplicate(),
-                new TwoSum()
+                new TwoSum(),
+                new FindRotation()
             };
 
             foreach(var p in problems)
