@@ -14,7 +14,8 @@ namespace InterviewConsole
             {
                 new FindDuplicate(),
                 new TwoSum(),
-                new FindRotation()
+                new FindRotation(),
+                new ReverseLinkedList()
             };
 
             foreach(var p in problems)
