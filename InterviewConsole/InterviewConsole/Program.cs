@@ -16,7 +16,10 @@ namespace InterviewConsole
                 new TwoSum(),
                 new FindRotation(),
                 new ReverseLinkedList(),
-                new RectangleIntersection()
+                new RectangleIntersection(),
+                new WordCloud(),
+                new TwoEgg(),
+                new Fibonacci()
             };
 
             foreach(var p in problems)
