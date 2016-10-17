@@ -19,7 +19,9 @@ namespace InterviewConsole
                 new RectangleIntersection(),
                 new WordCloud(),
                 new TwoEgg(),
-                new Fibonacci()
+                new Fibonacci(),
+                new StolenBreakfastDrone(),
+                new CakeThief()
             };
 
             foreach(var p in problems)
