@@ -21,7 +21,8 @@ namespace InterviewConsole
                 new TwoEgg(),
                 new Fibonacci(),
                 new StolenBreakfastDrone(),
-                new CakeThief()
+                new CakeThief(),
+                new DeleteNode()
             };
 
             foreach(var p in problems)

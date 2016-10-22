@@ -44,6 +44,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="CakeThief.cs" />
+    <Compile Include="DeleteNode.cs" />
     <Compile Include="Fibonacci.cs" />
     <Compile Include="FindDuplicate.cs" />
     <Compile Include="FindRotation.cs" />
