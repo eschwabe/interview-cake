@@ -43,6 +43,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="BracketValidator.cs" />
     <Compile Include="CakeThief.cs" />
     <Compile Include="DeleteNode.cs" />
     <Compile Include="Fibonacci.cs" />

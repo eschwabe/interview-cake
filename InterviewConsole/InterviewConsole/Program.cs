@@ -23,7 +23,8 @@ namespace InterviewConsole
                 new StolenBreakfastDrone(),
                 new CakeThief(),
                 new DeleteNode(),
-                new KthLastNode()
+                new KthLastNode(),
+                new BracketValidator()
             };
 
             foreach(var p in problems)
