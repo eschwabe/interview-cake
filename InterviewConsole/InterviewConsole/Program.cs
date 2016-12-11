@@ -24,7 +24,8 @@ namespace InterviewConsole
                 new CakeThief(),
                 new DeleteNode(),
                 new KthLastNode(),
-                new BracketValidator()
+                new BracketValidator(),
+                new MessageDecipher()
             };
 
             foreach(var p in problems)
