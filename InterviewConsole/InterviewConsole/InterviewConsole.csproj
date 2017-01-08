@@ -51,9 +51,11 @@
     <Compile Include="FindRotation.cs" />
     <Compile Include="IProblem.cs" />
     <Compile Include="KthLastNode.cs" />
+    <Compile Include="MaxStack.cs" />
     <Compile Include="MessageDecipher.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="QueueTwoStacks.cs" />
     <Compile Include="RectangleIntersection.cs" />
     <Compile Include="ReverseLinkedList.cs" />
     <Compile Include="StolenBreakfastDrone.cs" />

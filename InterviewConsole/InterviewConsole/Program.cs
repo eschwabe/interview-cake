@@ -12,6 +12,7 @@ namespace InterviewConsole
         {
             IProblem[] problems =
             {
+                /*
                 new FindDuplicate(),
                 new TwoSum(),
                 new FindRotation(),
@@ -25,7 +26,10 @@ namespace InterviewConsole
                 new DeleteNode(),
                 new KthLastNode(),
                 new BracketValidator(),
-                new MessageDecipher()
+                */
+                new MessageDecipher(),
+                new MaxStackProblem(),
+                new QueueTwoStacks()
             };
 
             foreach(var p in problems)
