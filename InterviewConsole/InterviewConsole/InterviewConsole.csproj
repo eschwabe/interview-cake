@@ -49,6 +49,7 @@
     <Compile Include="Fibonacci.cs" />
     <Compile Include="FindDuplicate.cs" />
     <Compile Include="FindRotation.cs" />
+    <Compile Include="GraphColoring.cs" />
     <Compile Include="IProblem.cs" />
     <Compile Include="KthLastNode.cs" />
     <Compile Include="MaxStack.cs" />

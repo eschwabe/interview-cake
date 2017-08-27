@@ -26,10 +26,11 @@ namespace InterviewConsole
                 new DeleteNode(),
                 new KthLastNode(),
                 new BracketValidator(),
-                */
                 new MessageDecipher(),
                 new MaxStackProblem(),
-                new QueueTwoStacks()
+                new QueueTwoStacks(),
+                */
+                new GraphColoring()
             };
 
             foreach(var p in problems)
