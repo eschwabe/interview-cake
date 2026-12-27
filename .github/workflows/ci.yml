@@ -1,0 +1,22 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  # Lets a monthly run check that CI still works when the repository is quiet.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: microsoft/setup-msbuild@v3.0.0
+      # The runner doesn't have the .NET Framework 4.5.2 targeting pack, so build for 4.8.
+      - run: msbuild InterviewConsole/InterviewConsole.sln /p:Configuration=Release /p:TargetFrameworkVersion=v4.8
