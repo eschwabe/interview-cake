@@ -20,7 +20,15 @@ From a developer command prompt, on a machine with only a newer .NET Framework:
 msbuild InterviewConsole\InterviewConsole.sln /p:TargetFrameworkVersion=v4.8
 ```
 
-There are no unit tests. CI checks that the solution builds.
+## Test
+
+The unit tests compile the solution classes directly, so they run on Windows, macOS and Linux with the [.NET 10 SDK](https://dotnet.microsoft.com/download):
+
+```sh
+dotnet test InterviewConsole/tests
+```
+
+CI builds the solution and runs the tests.
 
 ## License
 

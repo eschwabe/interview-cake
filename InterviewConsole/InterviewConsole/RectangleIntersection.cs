@@ -30,7 +30,7 @@ namespace InterviewConsole
             Console.WriteLine("Inter: " + ComputeIntersection(r1, r2));
         }
 
-        private Rectangle ComputeIntersection(Rectangle r1, Rectangle r2)
+        internal Rectangle ComputeIntersection(Rectangle r1, Rectangle r2)
         {
             int leftX = Math.Max(r1.leftX, r2.leftX);
             int rightX = Math.Min(r1.rightX, r2.rightX);

@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>InterviewConsole.Tests</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="MSTest" Version="4.5.3" />
+  </ItemGroup>
+
+  <!-- Compile the solutions into the tests, because this project can't reference a .NET Framework one. -->
+  <ItemGroup>
+    <Compile Include="..\InterviewConsole\*.cs" Exclude="..\InterviewConsole\Program.cs" LinkBase="Solutions" />
+  </ItemGroup>
+
+</Project>

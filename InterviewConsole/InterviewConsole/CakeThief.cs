@@ -29,14 +29,9 @@ namespace InterviewConsole
             Console.WriteLine("MaxCapacity: {0}, MaxValue: {1}", capacity, FindMaxDuffelBagValue(capacity, cakeTypes));
         }
 
-        private int FindMaxDuffelBagValue(int maxCapacity, CakeType[] cakeTypes)
+        internal int FindMaxDuffelBagValue(int maxCapacity, CakeType[] cakeTypes)
         {
-            int maxValue = 0;
-            for (var pos = 0; pos < cakeTypes.Length; ++pos)
-            {
-                maxValue = Math.Max(maxValue, FindMaxDuffelBagValue(maxCapacity, cakeTypes, pos, 0, 0));
-            }
-            return maxValue;
+            return FindMaxDuffelBagValue(maxCapacity, cakeTypes, 0, 0, 0);
         }
 
         private int FindMaxDuffelBagValue(int maxCapacity, CakeType[] cakeTypes, int cakeTypePos, int currentCapacity, int currentValue)
@@ -46,20 +41,21 @@ namespace InterviewConsole
                 return currentValue;
             }
 
+            // take no more of this type
+            int maxValue = FindMaxDuffelBagValue(maxCapacity, cakeTypes, cakeTypePos + 1, currentCapacity, currentValue);
+
+            // or take one more, if it fits
             int newWeight = currentCapacity + cakeTypes[cakeTypePos].weight;
             int newValue = currentValue + cakeTypes[cakeTypePos].value;
-
-            if (newWeight > maxCapacity)
+            if (newWeight <= maxCapacity)
             {
-                return currentValue;
+                maxValue = Math.Max(maxValue, FindMaxDuffelBagValue(maxCapacity, cakeTypes, cakeTypePos, newWeight, newValue));
             }
 
-            return Math.Max(
-                FindMaxDuffelBagValue(maxCapacity, cakeTypes, cakeTypePos, newWeight, newValue),
-                FindMaxDuffelBagValue(maxCapacity, cakeTypes, cakeTypePos + 1, newWeight, newValue));
+            return maxValue;
         }
 
-        class CakeType
+        internal class CakeType
         {
 
             public int weight;
