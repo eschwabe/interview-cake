@@ -8,7 +8,7 @@ namespace InterviewConsole
 {
     class KthLastNode : IProblem
     {
-        private class LinkedListNode
+        internal class LinkedListNode
         {
             public String value;
             public LinkedListNode next;
@@ -52,9 +52,15 @@ namespace InterviewConsole
             Console.WriteLine("K={0}, Node={1}", k, KthToLastNode(a, k));
         }
 
-        private LinkedListNode KthToLastNode(LinkedListNode head, int k)
+        // K=1 is the last node. Null if the list has fewer than k nodes.
+        internal LinkedListNode KthToLastNode(LinkedListNode head, int k)
         {
-            int count = 0;
+            if (k < 1)
+            {
+                return null;
+            }
+
+            int count = 1;
             LinkedListNode node = head;
             while (count < k && node != null)
             {

@@ -21,18 +21,31 @@ namespace InterviewConsole
             int[] input = new int[] { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 20, 19, 18, 17, 16, 15, 14, 13, 12, 11, 0, 1, 2, 3 };
             int total = 0;
 
+            Tuple<int, int> pair = FindPair(input, total);
+            if(pair != null)
+            {
+                Console.WriteLine("Found Total: {0}, {1}", pair.Item1, pair.Item2);
+            }
+            else
+            {
+                Console.WriteLine("Not Found");
+            }
+        }
+
+        // Positions of two numbers that add up to the total, or null
+        internal Tuple<int, int> FindPair(int[] input, int total)
+        {
             Dictionary<int, int> previous = new Dictionary<int, int>();
 
             for(int i = 0; i < input.Length; ++i)
             {
                 if(previous.ContainsKey(total - input[i]))
                 {
-                    Console.WriteLine("Found Total: {0}, {1}", previous[total - input[i]], i);
-                    return;
+                    return Tuple.Create(previous[total - input[i]], i);
                 }
                 previous[input[i]] = i;
             }
-            Console.WriteLine("Not Found");
+            return null;
         }
 
         public void RunCached()

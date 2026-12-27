@@ -49,7 +49,7 @@ namespace InterviewConsole
             Console.WriteLine("Dequeue={0}", queue.Dequeue());
         }
 
-        private class QueueWithStacks<T>
+        internal class QueueWithStacks<T>
         {
             private Stack<T> input = new Stack<T>();
             private Stack<T> output = new Stack<T>();

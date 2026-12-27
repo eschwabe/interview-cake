@@ -23,7 +23,7 @@ namespace InterviewConsole
             Console.WriteLine("Missing Duplicate: {0}", FindMissingDuplicate(ids));
         }
 
-        private int FindMissingDuplicate(IList<int> ids)
+        internal int FindMissingDuplicate(IList<int> ids)
         {
             int missing = 0;
             foreach (var x in ids)

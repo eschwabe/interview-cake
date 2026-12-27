@@ -24,21 +24,16 @@ namespace InterviewConsole
             Console.WriteLine("Decipher: {0}", s.ToString());
         }
 
-        private void Decipher(StringBuilder s)
+        internal void Decipher(StringBuilder s)
         {
             Rotate(s, 0, s.Length - 1);
 
             int start = 0;
-            int end = FindWhitespacePosition(s, start);
-
-            while (start < s.Length || end < s.Length)
+            while (start < s.Length)
             {
-                if (start != end)
-                {
-                    Rotate(s, start, end-1);
-                    start = end + 1;
-                }
-                end = FindWhitespacePosition(s, start);
+                int end = FindWhitespacePosition(s, start);
+                Rotate(s, start, end - 1);
+                start = end + 1;
             }
         }
 

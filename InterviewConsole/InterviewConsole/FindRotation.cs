@@ -52,27 +52,24 @@ namespace InterviewConsole
             Console.WriteLine("Found: " + Find(words2, 0, words2.Length - 1));
         }
 
-        private int Find(string[] words, int start, int end)
+        // Index of the first word in alphabetical order. Assumes the words are distinct.
+        internal int Find(string[] words, int start, int end)
         {
-            if (start == end)
+            // This part is already in order, so the rotation point is its first word
+            if (words[start].CompareTo(words[end]) <= 0)
             {
-                return 0;
+                return start;
             }
 
             int mid = start + (end - start) / 2;
 
-            if (mid > 0 && words[mid].CompareTo(words[mid-1]) < 0)
+            if (words[mid].CompareTo(words[start]) >= 0)
             {
-                return mid;
-            }
-
-            if (words[mid].CompareTo(words[start]) < 0)
-            {
-                return Find(words, start, mid-1);
+                return Find(words, mid + 1, end);
             }
             else
             {
-                return Find(words, mid+1, end);
+                return Find(words, start, mid);
             }
         }
     }

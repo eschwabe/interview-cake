@@ -29,7 +29,7 @@ namespace InterviewConsole
             Console.WriteLine("Max: {0}, Safe: {1}, Steps: {2}", maxFloor, safeFloor, RunTest(maxFloor, new EggTest(safeFloor - 1)));
         }
 
-        private int RunTest(int maxFloor, EggTest checker)
+        internal int RunTest(int maxFloor, EggTest checker)
         {
             int stepCount = 0;
             //int stepSize = Convert.ToInt32(Math.Sqrt(Convert.ToDouble(maxFloor)));
@@ -55,7 +55,7 @@ namespace InterviewConsole
             return stepCount;
         }
 
-        class EggTest
+        internal class EggTest
         {
             private int mSafeFloor;
             public EggTest(int safeFloor)

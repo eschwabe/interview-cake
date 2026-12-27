@@ -40,38 +40,32 @@ namespace InterviewConsole
             Console.WriteLine("Peek={0}, Max={1}", stack.Peek(), stack.Max());
         }
 
-        private class MaxStack<T> : Stack<T> where T : IComparable
+        internal class MaxStack<T> : Stack<T> where T : IComparable
         {
             private Stack<T> mMaxValues = new Stack<T>();
 
             public new void Push(T item)
             {
-                if (mMaxValues.Count == 0 || mMaxValues.Peek().CompareTo(item) >= 0)
+                if (mMaxValues.Count == 0 || mMaxValues.Peek().CompareTo(item) <= 0)
                 {
                     mMaxValues.Push(item);
                 }
                 base.Push(item);
             }
 
-            public new T Pop
+            public new T Pop()
             {
-                get
+                T tmp = base.Pop();
+                if (mMaxValues.Peek().CompareTo(tmp) == 0)
                 {
-                    T tmp = base.Pop();
-                    if (mMaxValues.Peek().CompareTo(tmp) == 0)
-                    {
-                        mMaxValues.Pop();
-                    }
-                    return tmp;
+                    mMaxValues.Pop();
                 }
+                return tmp;
             }
 
-            public T Max
+            public T Max()
             {
-                get
-                {
-                    return mMaxValues.Peek();
-                }
+                return mMaxValues.Peek();
             }
         }
     }

@@ -26,7 +26,7 @@ namespace InterviewConsole
             Console.WriteLine("{0}: {1}", test, Validate(test));
         }
 
-        private bool Validate(string s)
+        internal bool Validate(string s)
         {
             Stack<char> bracketOpen = new Stack<char>();
             Dictionary<char, char> bracketMapping = new Dictionary<char, char>

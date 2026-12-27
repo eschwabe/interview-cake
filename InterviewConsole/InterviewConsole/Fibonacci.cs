@@ -28,7 +28,7 @@ namespace InterviewConsole
 
         // Simpliest method is recursive, but slow
         // Efficient method is dynamic programming, remember last two values, compute in linear time
-        private int Fib(int n)
+        internal int Fib(int n)
         {
             int pprev = 0;
             int prev = 1;
@@ -49,7 +49,7 @@ namespace InterviewConsole
             return prev;
         }
 
-        private int FibRecurse(int n)
+        internal int FibRecurse(int n)
         {
             if (n == 0) {
                 return 0;

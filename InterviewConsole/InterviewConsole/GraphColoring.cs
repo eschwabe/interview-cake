@@ -69,6 +69,16 @@ namespace InterviewConsole
                 d
             };
 
+            ColorGraph(graph);
+
+            foreach (var n in graph)
+            {
+                n.Print();
+            }
+        }
+
+        internal void ColorGraph(List<GraphNode> graph)
+        {
             var colors = new List<String>();
             for (int i = 0; i <= graph.Count; ++i)
             {
@@ -81,11 +91,10 @@ namespace InterviewConsole
                 visitedNodes.Add(n, false);
             }
 
-            ColorNode(graph[0], visitedNodes, colors);
-
+            // start from every node, in case the graph isn't connected
             foreach (var n in graph)
             {
-                n.Print();
+                ColorNode(n, visitedNodes, colors);
             }
         }
 

@@ -25,10 +25,18 @@ Indented paragraphs demonstrated in the US Constitution
 In ancient manuscripts, another means to divide sentences into paragraphs was a line break (newline)followed by an initial at the beginning of the next paragraph. An initial is an oversize capital letter, sometimes outdented beyond the margin of text.This style can be seen, for example, in the original Old English manuscript of Beowulf.Outdenting is still used in English typography, though not commonly.[4] Modern English typography usually indicates a new paragraph by indenting the first line.This style can be seen in the(handwritten) United States Constitution from 1787.For additional ornamentation, a hedera leaf or other symbol can be added to the inter - paragraph whitespace, or put in the indentation space.
 A second common modern English style is to use no indenting, but add vertical whitespace to create ""block paragraphs"". On a typewriter, a double carriage return produces a blank line for this purpose; professional typesetters(or word processing software) may put in an arbitrary vertical space by adjusting leading.This style is very common in electronic formats, such as on the World Wide Web and email.";
 
+            foreach (var count in CountWords(input))
+            {
+                Console.WriteLine("{0}: {1}", count.Key, count.Value);
+            }
+        }
+
+        internal Dictionary<string, int> CountWords(string input)
+        {
             Dictionary<string, int> wordCloud = new Dictionary<string, int>();
 
             input = Regex.Replace(input, "[^A-Za-z0-9 _]", " ");
-            foreach (string word in input.Split(null))
+            foreach (string word in input.Split((char[])null, StringSplitOptions.RemoveEmptyEntries))
             {
                 string cleanWord = word.Trim().ToLower();
                 if (!wordCloud.ContainsKey(cleanWord))
@@ -38,11 +46,7 @@ A second common modern English style is to use no indenting, but add vertical wh
                 wordCloud[cleanWord] += 1;
             }
 
-            foreach (var count in wordCloud)
-            {
-                Console.WriteLine("{0}: {1}", count.Key, count.Value);
-            }
-
+            return wordCloud;
         }
     }
 }
